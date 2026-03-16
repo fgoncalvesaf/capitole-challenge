@@ -9,10 +9,11 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/fgoncalvesaf/capitole-challenge/internal/api/products"
+	"github.com/fgoncalvesaf/capitole-challenge/internal/api/products/repository"
+	"github.com/fgoncalvesaf/capitole-challenge/internal/api/products/service"
+	"github.com/fgoncalvesaf/capitole-challenge/internal/database"
 	"github.com/joho/godotenv"
-	"github.com/mytheresa/go-hiring-challenge/app/catalog"
-	"github.com/mytheresa/go-hiring-challenge/app/database"
-	"github.com/mytheresa/go-hiring-challenge/models"
 )
 
 func main() {
@@ -26,21 +27,32 @@ func main() {
 	defer stop()
 
 	// Initialize database connection
-	db, close := database.New(
-		os.Getenv("POSTGRES_USER"),
-		os.Getenv("POSTGRES_PASSWORD"),
-		os.Getenv("POSTGRES_DB"),
-		os.Getenv("POSTGRES_PORT"),
-	)
+	dsn := fmt.Sprintf("postgres://%s:%s@localhost:%s/%s?sslmode=disable", os.Getenv("POSTGRES_USER"), os.Getenv("POSTGRES_PASSWORD"), os.Getenv("POSTGRES_PORT"), os.Getenv("POSTGRES_DB"))
+	db, close := database.New(dsn)
 	defer close()
 
-	// Initialize handlers
-	prodRepo := models.NewProductsRepository(db)
-	cat := catalog.NewCatalogHandler(prodRepo)
+	// Initialize repositories
+	prodRepo := repository.NewProductsRepository(db)
+	categoryRepo := repository.NewCategoryRepository(db)
+
+	// Initialize services
+	prodSvc := service.NewProductService(prodRepo)
+	categoriesSvc := service.NewCategoryService(categoryRepo)
+
+	// initialize handlers
+	catalogHandler := products.NewCatalogHandler(prodSvc)
+	categoryHandler := products.NewCategoryHandler(categoriesSvc)
 
 	// Set up routing
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /catalog", cat.HandleGet)
+
+	// catalog endpoint
+	mux.HandleFunc("GET /catalog", catalogHandler.HandleGetAllProducts)
+	mux.HandleFunc("GET /catalog/{code}", catalogHandler.HandleGetProductDetails)
+
+	// categories endpoint
+	mux.HandleFunc("GET /categories", categoryHandler.HandleGetAllCategories)
+	mux.HandleFunc("POST /categories", categoryHandler.HandleCreateCategory)
 
 	// Set up the HTTP server
 	srv := &http.Server{

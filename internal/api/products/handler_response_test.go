@@ -1,4 +1,4 @@
-package api
+package products
 
 import (
 	"net/http"
@@ -18,7 +18,7 @@ func TestOKResponse(t *testing.T) {
 
 	t.Run("succesful http200 json response", func(t *testing.T) {
 		recorder := httptest.NewRecorder()
-		OKResponse(recorder, sample)
+		okResponse(recorder, sample)
 
 		assert.Equal(t, http.StatusOK, recorder.Code, "Expected status code 200 OK")
 		assert.Equal(t, "application/json", recorder.Header().Get("Content-Type"), "Expected Content-Type to be application/json")
@@ -31,7 +31,7 @@ func TestOKResponse(t *testing.T) {
 func TestErrorResponse(t *testing.T) {
 	t.Run("json response for a given http status code", func(t *testing.T) {
 		recorder := httptest.NewRecorder()
-		ErrorResponse(recorder, http.StatusInternalServerError, "Some error occurred")
+		errorResponse(recorder, http.StatusInternalServerError, "Some error occurred")
 
 		assert.Equal(t, http.StatusInternalServerError, recorder.Code, "Expected status code 500 Internal Server Error")
 		assert.Equal(t, "application/json", recorder.Header().Get("Content-Type"), "Expected Content-Type to be application/json")
