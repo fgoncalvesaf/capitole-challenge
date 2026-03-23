@@ -9,6 +9,7 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/fgoncalvesaf/capitole-challenge/internal/api"
 	"github.com/fgoncalvesaf/capitole-challenge/internal/api/products"
 	"github.com/fgoncalvesaf/capitole-challenge/internal/api/products/repository"
 	"github.com/fgoncalvesaf/capitole-challenge/internal/api/products/service"
@@ -54,10 +55,15 @@ func main() {
 	mux.HandleFunc("GET /categories", categoryHandler.HandleGetAllCategories)
 	mux.HandleFunc("POST /categories", categoryHandler.HandleCreateCategory)
 
+	// Apply middleware
+	var handler http.Handler = mux
+	handler = api.LoggingMiddleware(handler)
+	handler = api.ErrorRecoveryMiddleware(handler)
+
 	// Set up the HTTP server
 	srv := &http.Server{
 		Addr:    fmt.Sprintf("localhost:%s", os.Getenv("HTTP_PORT")),
-		Handler: mux,
+		Handler: handler,
 	}
 
 	// Start the server
