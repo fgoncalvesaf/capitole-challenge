@@ -1,4 +1,4 @@
-package models
+package model
 
 import (
 	"github.com/shopspring/decimal"
@@ -8,6 +8,8 @@ import (
 // It includes a unique name, SKU, and an optional price.
 // Variants can be used to represent different configurations or options for a product.
 type Variant struct {
+	// gorm default model fields
+	// gorm.Model
 	ID        uint            `gorm:"primaryKey"`
 	ProductID uint            `gorm:"not null"`
 	Name      string          `gorm:"not null"`

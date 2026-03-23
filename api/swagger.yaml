@@ -1,0 +1,291 @@
+openapi: 3.0.0
+info:
+  title: Capitole Challenge API
+  description: A REST API for managing products and their prices with category support
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8484
+    description: Local env
+
+tags:
+  - name: Catalog
+    description: Product catalog operations
+  - name: Categories
+    description: Product category operations
+
+paths:
+  /catalog:
+    get:
+      tags:
+        - Catalog
+      summary: Get all products with pagination and filtering
+      description: Retrieves a paginated list of products with support for filtering by category and price limit
+      operationId: getAllProducts
+      parameters:
+        - name: offset
+          in: query
+          description: The number of products to skip (default 0)
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: limit
+          in: query
+          description: The maximum number of products to return (default 10, max 100)
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+        - name: category
+          in: query
+          description: Filter products by category code
+          schema:
+            type: string
+            example: CAT001
+        - name: priceLimit
+          in: query
+          description: Filter products with price less than this value
+          schema:
+            type: number
+            format: float
+            example: 15.01
+      responses:
+        '200':
+          description: Successful response with products list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductsSummaryResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /catalog/{code}:
+    get:
+      tags:
+        - Catalog
+      summary: Get product details by code
+      description: Retrieves detailed information about a specific product including its variants and category
+      operationId: getProductDetails
+      parameters:
+        - name: code
+          in: path
+          description: The product code (e.g., PROD001)
+          required: true
+          schema:
+            type: string
+            example: PROD001
+      responses:
+        '200':
+          description: Successful response with product details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductDetailsResponse'
+        '400':
+          description: Bad request (missing product code)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /categories:
+    get:
+      tags:
+        - Categories
+      summary: Get all categories
+      description: Retrieves a list of all product categories
+      operationId: getAllCategories
+      responses:
+        '200':
+          description: Successful response with categories list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriesResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    post:
+      tags:
+        - Categories
+      summary: Create a new category
+      description: Creates a new product category
+      operationId: createCategory
+      requestBody:
+        description: Category object to create
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryRequest'
+      responses:
+        '201':
+          description: Category created successfully
+        '400':
+          description: Bad request (missing required fields)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    ProductCategory:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Unique category identifier
+          example: CAT001
+        name:
+          type: string
+          description: Human-readable category name
+          example: Clothing
+
+    ProductSummary:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Unique product identifier
+          example: PROD001
+        price:
+          type: number
+          format: float
+          description: Product price
+          example: 10.99
+        category:
+          $ref: '#/components/schemas/ProductCategory'
+
+    ProductVariant:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Variant name
+          example: Variant A
+        sku:
+          type: string
+          description: Stock Keeping Unit
+          example: SKU001A
+        price:
+          type: number
+          format: float
+          description: Variant-specific price (if not set, inherits product price)
+          example: 11.99
+
+    PageMeta:
+      type: object
+      properties:
+        offset:
+          type: integer
+          description: The current offset (number of items skipped)
+          example: 0
+        limit:
+          type: integer
+          description: The current limit (number of items requested)
+          example: 10
+        totalElements:
+          type: integer
+          description: Total number of products available
+          example: 8
+
+    PageLinks:
+      type: object
+      properties:
+        self:
+          type: string
+          description: Link to current page
+          example: /catalog?offset=0&limit=10
+        next:
+          type: string
+          description: Link to next page (if available)
+          example: /catalog?offset=10&limit=10
+        prev:
+          type: string
+          description: Link to previous page (if available)
+          example: /catalog?offset=0&limit=10
+
+    ProductsSummaryResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/PageMeta'
+        links:
+          $ref: '#/components/schemas/PageLinks'
+        products:
+          type: array
+          description: List of products
+          items:
+            $ref: '#/components/schemas/ProductSummary'
+
+    ProductDetailsResponse:
+      type: object
+      properties:
+        code:
+          type: string
+          example: PROD001
+        price:
+          type: number
+          format: float
+          example: 10.99
+        category:
+          $ref: '#/components/schemas/ProductCategory'
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductVariant'
+
+    CategoryRequest:
+      type: object
+      required:
+        - code
+        - name
+      properties:
+        code:
+          type: string
+          description: Unique category identifier
+          example: CAT004
+        name:
+          type: string
+          description: Human-readable category name
+          example: New Category
+
+    CategoriesResponse:
+      type: object
+      properties:
+        categories:
+          type: array
+          description: List of all categories
+          items:
+            $ref: '#/components/schemas/ProductCategory'
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error message
+          example: failed to retrieve products

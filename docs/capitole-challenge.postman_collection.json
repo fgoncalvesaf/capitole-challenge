@@ -1,0 +1,414 @@
+{
+	"info": {
+		"_postman_id": "b59be3fb-6402-4aea-b002-d9698e74b092",
+		"name": "capitole-challenge",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "15798457"
+	},
+	"item": [
+		{
+			"name": "Get all products",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8484/catalog?category=CAT001&priceLimit=15",
+					"host": [
+						"localhost"
+					],
+					"port": "8484",
+					"path": [
+						"catalog"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "5",
+							"disabled": true
+						},
+						{
+							"key": "offset",
+							"value": "2",
+							"disabled": true
+						},
+						{
+							"key": "category",
+							"value": "CAT001"
+						},
+						{
+							"key": "priceLimit",
+							"value": "15"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "all products",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8484/catalog",
+							"host": [
+								"localhost"
+							],
+							"port": "8484",
+							"path": [
+								"catalog"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 16 Mar 2026 03:40:34 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "750"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"meta\": {\n        \"offset\": 0,\n        \"limit\": 10,\n        \"totalElements\": 8\n    },\n    \"links\": {\n        \"self\": \"/catalog?offset=0&limit=10\"\n    },\n    \"products\": [\n        {\n            \"code\": \"PROD001\",\n            \"price\": 10.99,\n            \"category\": {\n                \"code\": \"CAT001\",\n                \"name\": \"Clothing\"\n            }\n        },\n        {\n            \"code\": \"PROD004\",\n            \"price\": 15,\n            \"category\": {\n                \"code\": \"CAT001\",\n                \"name\": \"Clothing\"\n            }\n        },\n        {\n            \"code\": \"PROD007\",\n            \"price\": 18.2,\n            \"category\": {\n                \"code\": \"CAT001\",\n                \"name\": \"Clothing\"\n            }\n        },\n        {\n            \"code\": \"PROD002\",\n            \"price\": 12.49,\n            \"category\": {\n                \"code\": \"CAT002\",\n                \"name\": \"Shoes\"\n            }\n        },\n        {\n            \"code\": \"PROD006\",\n            \"price\": 5.5,\n            \"category\": {\n                \"code\": \"CAT002\",\n                \"name\": \"Shoes\"\n            }\n        },\n        {\n            \"code\": \"PROD003\",\n            \"price\": 8.75,\n            \"category\": {\n                \"code\": \"CAT003\",\n                \"name\": \"Accessories\"\n            }\n        },\n        {\n            \"code\": \"PROD005\",\n            \"price\": 22.99,\n            \"category\": {\n                \"code\": \"CAT003\",\n                \"name\": \"Accessories\"\n            }\n        },\n        {\n            \"code\": \"PROD008\",\n            \"price\": 9.99,\n            \"category\": {\n                \"code\": \"CAT003\",\n                \"name\": \"Accessories\"\n            }\n        }\n    ]\n}"
+				},
+				{
+					"name": "page1",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8484/catalog?limit=5&offset=0",
+							"host": [
+								"localhost"
+							],
+							"port": "8484",
+							"path": [
+								"catalog"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "5"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 16 Mar 2026 03:44:52 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "541"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"meta\": {\n        \"offset\": 0,\n        \"limit\": 5,\n        \"totalElements\": 8\n    },\n    \"links\": {\n        \"next\": \"/catalog?offset=5&limit=5\",\n        \"self\": \"/catalog?offset=0&limit=5\"\n    },\n    \"products\": [\n        {\n            \"code\": \"PROD001\",\n            \"price\": 10.99,\n            \"category\": {\n                \"code\": \"CAT001\",\n                \"name\": \"Clothing\"\n            }\n        },\n        {\n            \"code\": \"PROD004\",\n            \"price\": 15,\n            \"category\": {\n                \"code\": \"CAT001\",\n                \"name\": \"Clothing\"\n            }\n        },\n        {\n            \"code\": \"PROD007\",\n            \"price\": 18.2,\n            \"category\": {\n                \"code\": \"CAT001\",\n                \"name\": \"Clothing\"\n            }\n        },\n        {\n            \"code\": \"PROD002\",\n            \"price\": 12.49,\n            \"category\": {\n                \"code\": \"CAT002\",\n                \"name\": \"Shoes\"\n            }\n        },\n        {\n            \"code\": \"PROD006\",\n            \"price\": 5.5,\n            \"category\": {\n                \"code\": \"CAT002\",\n                \"name\": \"Shoes\"\n            }\n        }\n    ]\n}"
+				},
+				{
+					"name": "page2",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8484/catalog?limit=5&offset=5",
+							"host": [
+								"localhost"
+							],
+							"port": "8484",
+							"path": [
+								"catalog"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "5"
+								},
+								{
+									"key": "offset",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 16 Mar 2026 03:45:44 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "400"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"meta\": {\n        \"offset\": 5,\n        \"limit\": 5,\n        \"totalElements\": 8\n    },\n    \"links\": {\n        \"prev\": \"/catalog?offset=2&limit=5\",\n        \"self\": \"/catalog?offset=5&limit=5\"\n    },\n    \"products\": [\n        {\n            \"code\": \"PROD003\",\n            \"price\": 8.75,\n            \"category\": {\n                \"code\": \"CAT003\",\n                \"name\": \"Accessories\"\n            }\n        },\n        {\n            \"code\": \"PROD005\",\n            \"price\": 22.99,\n            \"category\": {\n                \"code\": \"CAT003\",\n                \"name\": \"Accessories\"\n            }\n        },\n        {\n            \"code\": \"PROD008\",\n            \"price\": 9.99,\n            \"category\": {\n                \"code\": \"CAT003\",\n                \"name\": \"Accessories\"\n            }\n        }\n    ]\n}"
+				},
+				{
+					"name": "filters",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8484/catalog?category=CAT001&priceLimit=15",
+							"host": [
+								"localhost"
+							],
+							"port": "8484",
+							"path": [
+								"catalog"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "5",
+									"disabled": true
+								},
+								{
+									"key": "offset",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "category",
+									"value": "CAT001"
+								},
+								{
+									"key": "priceLimit",
+									"value": "15"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 16 Mar 2026 04:30:21 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "339"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"meta\": {\n        \"offset\": 0,\n        \"limit\": 10,\n        \"totalElements\": 2\n    },\n    \"links\": {\n        \"self\": \"/catalog?category=CAT001/catalog?category=CAT001&priceLimit=15.00&offset=0&limit=10\"\n    },\n    \"products\": [\n        {\n            \"code\": \"PROD001\",\n            \"price\": 10.99,\n            \"category\": {\n                \"code\": \"CAT001\",\n                \"name\": \"Clothing\"\n            }\n        },\n        {\n            \"code\": \"PROD004\",\n            \"price\": 15,\n            \"category\": {\n                \"code\": \"CAT001\",\n                \"name\": \"Clothing\"\n            }\n        }\n    ]\n}"
+				}
+			]
+		},
+		{
+			"name": "Get product details",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8484/catalog/PROD001",
+					"host": [
+						"localhost"
+					],
+					"port": "8484",
+					"path": [
+						"catalog",
+						"PROD001"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "PROD001",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8484/catalog/PROD001",
+							"host": [
+								"localhost"
+							],
+							"port": "8484",
+							"path": [
+								"catalog",
+								"PROD001"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 16 Mar 2026 04:32:27 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "246"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"code\": \"PROD001\",\n    \"price\": 10.99,\n    \"variants\": [\n        {\n            \"name\": \"Variant A\",\n            \"sku\": \"SKU001A\",\n            \"price\": 11.99\n        },\n        {\n            \"name\": \"Variant B\",\n            \"sku\": \"SKU001B\",\n            \"price\": 10.99\n        },\n        {\n            \"name\": \"Variant C\",\n            \"sku\": \"SKU001C\",\n            \"price\": 10.99\n        }\n    ],\n    \"category\": {\n        \"code\": \"CAT001\",\n        \"name\": \"Clothing\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Get all categories",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8484/categories",
+					"host": [
+						"localhost"
+					],
+					"port": "8484",
+					"path": [
+						"categories"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "all categories",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8484/categories",
+							"host": [
+								"localhost"
+							],
+							"port": "8484",
+							"path": [
+								"categories"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 16 Mar 2026 04:33:18 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "125"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"categories\": [\n        {\n            \"code\": \"CAT001\",\n            \"name\": \"Clothing\"\n        },\n        {\n            \"code\": \"CAT002\",\n            \"name\": \"Shoes\"\n        },\n        {\n            \"code\": \"CAT003\",\n            \"name\": \"Accessories\"\n        }\n    ]\n}"
+				}
+			]
+		},
+		{
+			"name": "Create new category",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"code\": \"CAT004\",\r\n    \"name\": \"Bags\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8484/categories",
+					"host": [
+						"localhost"
+					],
+					"port": "8484",
+					"path": [
+						"categories"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "CAT004 - Bags",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"code\": \"CAT004\",\r\n    \"name\": \"Bags\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "localhost:8484/categories",
+							"host": [
+								"localhost"
+							],
+							"port": "8484",
+							"path": [
+								"categories"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "plain",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Mon, 16 Mar 2026 04:34:31 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "0"
+						}
+					],
+					"cookie": [],
+					"body": null
+				}
+			]
+		}
+	]
+}
